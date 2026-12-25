@@ -2,17 +2,26 @@ apiVersion: v1
 entries:
   volumania:
   - apiVersion: v2
-    appVersion: "0.2"
-    created: "2025-09-15T15:55:01.234193125Z"
+    appVersion: v0.5.0
+    created: "2026-12-25T12:29:00.713950404Z"
     description: PVC AutoScaler for Kubernetes
-    digest: bb39b8fc1bab2fe486196b4e157cca986d0fb17ef697cf7b79a7296c9cd6b96f
+    digest: b083fc094dff4d33c9094d5f56504caa346b62781cac9401658cf69eb731ad4b
     name: volumania
     urls:
-    - https://therealpoys.github.io/volumania/volumania-v0.4.0.tgz
-    version: v0.4.0
+    - https://therealpoys.github.io/volumania/volumania-v0.5.0.tgz
+    version: v0.5.0
+  - apiVersion: v2
+    appVersion: v0.5.0
+    created: "2026-12-25T12:29:00.714925259Z"
+    description: PVC AutoScaler for Kubernetes
+    digest: b083fc094dff4d33c9094d5f56504caa346b62781cac9401658cf69eb731ad4b
+    name: volumania
+    urls:
+    - https://therealpoys.github.io/volumania/.cr-release-packages/volumania-v0.5.0.tgz
+    version: v0.5.0
   - apiVersion: v2
     appVersion: "0.2"
-    created: "2025-09-15T15:55:01.235725807Z"
+    created: "2026-12-25T12:29:00.714564791Z"
     description: PVC AutoScaler for Kubernetes
     digest: bb39b8fc1bab2fe486196b4e157cca986d0fb17ef697cf7b79a7296c9cd6b96f
     name: volumania
@@ -21,16 +30,16 @@ entries:
     version: v0.4.0
   - apiVersion: v2
     appVersion: "0.2"
-    created: "2025-09-15T15:55:01.233519758Z"
+    created: "2026-12-25T12:29:00.713815052Z"
     description: PVC AutoScaler for Kubernetes
-    digest: f09ddb5a726a8bb1b63d810ea78f6110cdfeec6ec8dc00225189019e5832e5c2
+    digest: bb39b8fc1bab2fe486196b4e157cca986d0fb17ef697cf7b79a7296c9cd6b96f
     name: volumania
     urls:
-    - https://therealpoys.github.io/volumania/volumania-v0.3.2.tgz
-    version: v0.3.2
+    - https://therealpoys.github.io/volumania/volumania-v0.4.0.tgz
+    version: v0.4.0
   - apiVersion: v2
     appVersion: "0.2"
-    created: "2025-09-15T15:55:01.235503832Z"
+    created: "2026-12-25T12:29:00.714447786Z"
     description: PVC AutoScaler for Kubernetes
     digest: f09ddb5a726a8bb1b63d810ea78f6110cdfeec6ec8dc00225189019e5832e5c2
     name: volumania
@@ -39,7 +48,16 @@ entries:
     version: v0.3.2
   - apiVersion: v2
     appVersion: "0.2"
-    created: "2025-09-15T15:55:01.233318062Z"
+    created: "2026-12-25T12:29:00.713682934Z"
+    description: PVC AutoScaler for Kubernetes
+    digest: f09ddb5a726a8bb1b63d810ea78f6110cdfeec6ec8dc00225189019e5832e5c2
+    name: volumania
+    urls:
+    - https://therealpoys.github.io/volumania/volumania-v0.3.2.tgz
+    version: v0.3.2
+  - apiVersion: v2
+    appVersion: "0.2"
+    created: "2026-12-25T12:29:00.713531098Z"
     description: PVC AutoScaler for Kubernetes
     digest: 4c8b50941dca6a1407c5798649090101aad8e6388ab0b428aa9c6e68f83307d8
     name: volumania
@@ -48,7 +66,7 @@ entries:
     version: v0.3.1
   - apiVersion: v2
     appVersion: "0.2"
-    created: "2025-09-15T15:55:01.235304851Z"
+    created: "2026-12-25T12:29:00.714340156Z"
     description: PVC AutoScaler for Kubernetes
     digest: 4c8b50941dca6a1407c5798649090101aad8e6388ab0b428aa9c6e68f83307d8
     name: volumania
@@ -57,16 +75,7 @@ entries:
     version: v0.3.1
   - apiVersion: v2
     appVersion: "0.2"
-    created: "2025-09-15T15:55:01.233122958Z"
-    description: PVC AutoScaler for Kubernetes
-    digest: ebd696668736a4dcca30e3442a74e1e94b9652e66e9ae5871f65244786e8532a
-    name: volumania
-    urls:
-    - https://therealpoys.github.io/volumania/volumania-v0.3.0.tgz
-    version: v0.3.0
-  - apiVersion: v2
-    appVersion: "0.2"
-    created: "2025-09-15T15:55:01.235136497Z"
+    created: "2026-12-25T12:29:00.714249661Z"
     description: PVC AutoScaler for Kubernetes
     digest: ebd696668736a4dcca30e3442a74e1e94b9652e66e9ae5871f65244786e8532a
     name: volumania
@@ -75,16 +84,16 @@ entries:
     version: v0.3.0
   - apiVersion: v2
     appVersion: "0.2"
-    created: "2025-09-15T15:55:01.232870076Z"
+    created: "2026-12-25T12:29:00.713436416Z"
     description: PVC AutoScaler for Kubernetes
-    digest: 1b3914ea59b50698bbdf5705bdba8a7fb6835272b9285155ba9927b8a304273a
+    digest: ebd696668736a4dcca30e3442a74e1e94b9652e66e9ae5871f65244786e8532a
     name: volumania
     urls:
-    - https://therealpoys.github.io/volumania/volumania-v0.2.0.tgz
-    version: v0.2.0
+    - https://therealpoys.github.io/volumania/volumania-v0.3.0.tgz
+    version: v0.3.0
   - apiVersion: v2
     appVersion: "0.2"
-    created: "2025-09-15T15:55:01.234950379Z"
+    created: "2026-12-25T12:29:00.7141555Z"
     description: PVC AutoScaler for Kubernetes
     digest: 1b3914ea59b50698bbdf5705bdba8a7fb6835272b9285155ba9927b8a304273a
     name: volumania
@@ -92,21 +101,30 @@ entries:
     - https://therealpoys.github.io/volumania/.cr-release-packages/volumania-v0.2.0.tgz
     version: v0.2.0
   - apiVersion: v2
-    appVersion: "1.0"
-    created: "2025-09-15T15:55:01.232605372Z"
+    appVersion: "0.2"
+    created: "2026-12-25T12:29:00.713328155Z"
     description: PVC AutoScaler for Kubernetes
-    digest: 609d6ce2f95d52a2c91a259fcefbc2a44b19ce26fccb0aceb9c3a6ba56f8315a
+    digest: 1b3914ea59b50698bbdf5705bdba8a7fb6835272b9285155ba9927b8a304273a
     name: volumania
     urls:
-    - https://therealpoys.github.io/volumania/volumania-v0.1.0.tgz
-    version: v0.1.0
+    - https://therealpoys.github.io/volumania/volumania-v0.2.0.tgz
+    version: v0.2.0
   - apiVersion: v2
     appVersion: "1.0"
-    created: "2025-09-15T15:55:01.234641052Z"
+    created: "2026-12-25T12:29:00.714063182Z"
     description: PVC AutoScaler for Kubernetes
     digest: 609d6ce2f95d52a2c91a259fcefbc2a44b19ce26fccb0aceb9c3a6ba56f8315a
     name: volumania
     urls:
     - https://therealpoys.github.io/volumania/.cr-release-packages/volumania-v0.1.0.tgz
     version: v0.1.0
-generated: "2025-09-15T15:55:01.232150523Z"
+  - apiVersion: v2
+    appVersion: "1.0"
+    created: "2026-12-25T12:29:00.713203819Z"
+    description: PVC AutoScaler for Kubernetes
+    digest: 609d6ce2f95d52a2c91a259fcefbc2a44b19ce26fccb0aceb9c3a6ba56f8315a
+    name: volumania
+    urls:
+    - https://therealpoys.github.io/volumania/volumania-v0.1.0.tgz
+    version: v0.1.0
+generated: "2026-12-25T12:29:00.712915348Z"
