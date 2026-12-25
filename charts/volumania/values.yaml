@@ -2,10 +2,12 @@ replicaCount: 1
 
 image:
   repository: ghcr.io/therealpoys/volumania
-  tag: dev-dev
+  # Defaults to the chart's appVersion (the release image, e.g. v0.4.0)
+  tag: ""
   pullPolicy: IfNotPresent
 
-imagePullSecret: ghcr-secret  
+# Optional: name of a pull secret, only needed for private registries
+imagePullSecret: ""
 
 resources:
   limits:

@@ -23,7 +23,6 @@ ANNOT_ENABLED = ANNOT_PREFIX + "enabled"
 ANNOT_STEP    = ANNOT_PREFIX + "stepSize"
 ANNOT_MAX     = ANNOT_PREFIX + "maxSize"
 ANNOT_MIN     = ANNOT_PREFIX + "minSize"
-ANNOT_QUERY   = ANNOT_PREFIX + "promQuery"
 
 # ---- CRD config ----
 GROUP   = "scaling.volumania.io"
@@ -95,7 +94,7 @@ def _build_cfg_from_annotations(pvc_obj, logger):
 
     Returns:
         dict | str | None:
-            - dict: Valid configuration with stepSize, maxSize, minSize, and optional metrics.
+            - dict: Valid configuration with stepSize, maxSize and minSize.
             - "ERROR": If annotations are invalid or missing required fields.
             - None: If autoscaler is disabled.
     """
@@ -140,11 +139,7 @@ def _build_cfg_from_annotations(pvc_obj, logger):
         _warn(pvc_obj, logger, f"Size comparison failed: {e}")
         return "ERROR"
 
-    cfg = {"stepSize": step_size, "maxSize": max_size, "minSize": min_size}
-    prom = (ann.get(ANNOT_QUERY) or "").strip()
-    if prom:
-        cfg["metrics"] = {"promQuery": prom}
-    return cfg
+    return {"stepSize": step_size, "maxSize": max_size, "minSize": min_size}
 
 
 def apply_autoscaler_for_pvc(pvc_obj, logger):

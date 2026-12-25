@@ -42,10 +42,10 @@ replicaCount: 1
 
 image:
   repository: ghcr.io/therealpoys/volumania
-  tag: 0.1.0
+  tag: ""  # defaults to the chart's appVersion
   pullPolicy: IfNotPresent
 
-imagePullSecret: regcred  # Optional for private images
+imagePullSecret: ""  # optional, e.g. "regcred" for private registries
 
 resources:
   limits:
@@ -115,8 +115,6 @@ metadata:
     volumania.io/autoscaler.maxSize: "50Gi"   # required
     # optional: will default to current size if not set
     volumania.io/autoscaler.minSize: "10Gi"
-    # optional: custom Prometheus query
-    volumania.io/autoscaler.promQuery: "my_prometheus_query"
 spec:
   accessModes:
     - ReadWriteOnce
