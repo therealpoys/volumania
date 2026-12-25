@@ -15,6 +15,7 @@
 import kopf
 import logging
 import time
+from datetime import datetime, timezone
 from utils.k8s import (
     patch_pvc_size, compute_new_size, is_smaller_or_equal,
     fetch_all_pvc_usages_from_cluster, get_pvc_size
@@ -22,26 +23,62 @@ from utils.k8s import (
 
 logger = logging.getLogger(__name__)
 
+# Defaults mirror the CRD schema defaults (pvcautoscaler.yaml)
+DEFAULT_TRIGGER_ABOVE_PERCENT = 80
+DEFAULT_CHECK_INTERVAL_SECONDS = 60
+DEFAULT_COOLDOWN_SECONDS = 600
 
-@kopf.timer('pvcautoscalers', interval=60.0, sharp=True)
-def autoscale_pvc(spec, status, namespace, name, **_):
+# The timer ticks often; the per-CR checkIntervalSeconds decides when a check really runs.
+TIMER_TICK_SECONDS = 10.0
+
+TIME_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
+
+
+def _seconds_since(timestamp: str) -> float | None:
     """
-    Kopf handler that runs every 60 seconds to autoscale a PVC
-    based on usage metrics and the configuration provided in the PVC autoscaler CR.
+    Returns the seconds elapsed since an ISO-8601 UTC timestamp like '2025-01-01T12:00:00Z',
+    or None if the timestamp cannot be parsed.
+    """
+    try:
+        then = datetime.strptime(timestamp, TIME_FORMAT).replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        return None
+    return (datetime.now(timezone.utc) - then).total_seconds()
+
+
+@kopf.timer('pvcautoscalers', interval=TIMER_TICK_SECONDS, sharp=True)
+def autoscale_pvc(spec, status, patch, memo, namespace, name, **_):
+    """
+    Kopf timer that autoscales a PVC based on usage metrics and the
+    configuration provided in the PVCAutoScaler CR.
 
     Args:
-        spec (dict): The spec of the pvcautoscaler CR (includes pvcName, stepSize, maxSize, threshold, cooldown).
-        status (dict): The current status of the pvcautoscaler resource.
-        namespace (str): The namespace of the pvcautoscaler CR.
-        name (str): The name of the pvcautoscaler CR.
+        spec (dict): The spec of the PVCAutoScaler CR (pvcName, stepSize, maxSize,
+            triggerAbovePercent, checkIntervalSeconds, cooldownSeconds, enabled).
+        status (dict): The current status of the PVCAutoScaler resource.
+        patch (kopf.Patch): Patch object used to write the CR status.
+        memo (kopf.Memo): Per-object in-memory storage (holds the last check time).
+        namespace (str): The namespace of the PVCAutoScaler CR.
+        name (str): The name of the PVCAutoScaler CR.
         **_: Additional arguments from kopf (ignored).
     """
+    if spec.get("enabled", True) is False:
+        return
+
+    # Only run a check every checkIntervalSeconds
+    check_interval = spec.get("checkIntervalSeconds", DEFAULT_CHECK_INTERVAL_SECONDS)
+    now = time.monotonic()
+    last_check = getattr(memo, "last_check", None)
+    if last_check is not None and now - last_check < check_interval:
+        return
+    memo.last_check = now
+
     # Extract configuration from CR spec
     pvc_name = spec.get("pvcName")
     step_size = spec.get("stepSize")
     max_size = spec.get("maxSize")
-    threshold = spec.get("threshold", 75)  # default to 75%
-    cooldown = spec.get("cooldown", 300)   # default to 300s (5 min)
+    threshold = spec.get("triggerAbovePercent", DEFAULT_TRIGGER_ABOVE_PERCENT)
+    cooldown = spec.get("cooldownSeconds", DEFAULT_COOLDOWN_SECONDS)
 
     # Ensure mandatory fields are set
     if not pvc_name or not step_size or not max_size:
@@ -49,13 +86,10 @@ def autoscale_pvc(spec, status, namespace, name, **_):
         return
 
     # Check cooldown: prevent scaling too frequently
-    last_scaled = status.get("lastScaleTime")
-    if last_scaled:
-        last_ts = time.strptime(last_scaled, "%Y-%m-%dT%H:%M:%SZ")
-        now_ts = time.gmtime()
-        if time.mktime(now_ts) - time.mktime(last_ts) < cooldown:
-            logger.info(f"[AutoScaler] Cooldown in effect for {pvc_name}.")
-            return
+    elapsed = _seconds_since(status.get("lastScaleTime"))
+    if elapsed is not None and elapsed < cooldown:
+        logger.info(f"[AutoScaler] Cooldown in effect for {pvc_name}.")
+        return
 
     # Fetch current usage metrics from all nodes in the cluster
     usage = None
@@ -88,10 +122,8 @@ def autoscale_pvc(spec, status, namespace, name, **_):
     # Apply the PVC size change
     patch_pvc_size(namespace, pvc_name, next_size)
 
-    # Return new status to be saved by Kopf
-    return {
-        "lastScaleTime": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "currentSize": next_size,
-        "reason": f"Resized after reaching {usage:.1f}% usage"
-    }
-
+    # Write the status fields defined in the CRD (a handler's return value
+    # would land under status.<handler-id>, which the CRD schema prunes)
+    patch.status["lastScaleTime"] = time.strftime(TIME_FORMAT, time.gmtime())
+    patch.status["currentSize"] = next_size
+    patch.status["reason"] = f"Resized after reaching {usage:.1f}% usage"

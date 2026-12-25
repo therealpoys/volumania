@@ -11,7 +11,9 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+import json
 import kopf
+from kubernetes.client import ApiException
 from utils.k8s import patch_pvc_size
 
 # Kopf handler that reacts to both "create" and "update" events
@@ -51,13 +53,35 @@ def handle_manual_resize(spec, patch, namespace, logger, **kwargs):
             'applied': True,
             'message': f"PVC resized to {new_size}"
         }
-    except Exception as e:
+    except ApiException as e:
+        message = _api_error_message(e)
         # On error, update the status to indicate failure
+        patch['status'] = {
+            'applied': False,
+            'message': message
+        }
+        # Client errors (forbidden, invalid, not found, ...) will not fix themselves
+        # by retrying, so give up; retry only on rate limits and server errors.
+        if 400 <= (e.status or 0) < 500 and e.status != 429:
+            raise kopf.PermanentError(f"Resize failed: {message}")
+        raise kopf.TemporaryError(f"Resize failed: {message}", delay=60)
+    except Exception as e:
         patch['status'] = {
             'applied': False,
             'message': str(e)
         }
-        # Raise a TemporaryError to retry after a delay
+        # Unknown errors (e.g. network issues) may be transient: retry after a delay
         raise kopf.TemporaryError(f"Resize failed: {e}", delay=60)
+
+
+def _api_error_message(e: ApiException) -> str:
+    """
+    Extracts the human-readable message from a Kubernetes API error,
+    falling back to the HTTP status and reason.
+    """
+    try:
+        return json.loads(e.body)["message"]
+    except Exception:
+        return f"{e.status} {e.reason}"
 
 

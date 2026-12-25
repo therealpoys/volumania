@@ -24,6 +24,5 @@ def configure(settings: kopf.OperatorSettings, **_):
     settings.watching.server_timeout = 60
     settings.watching.client_timeout = 90
 
-    # Explicit cluster-wide mode to avoid warning
+    # Disable namespace scanning; cluster-wide scope comes from --all-namespaces
     settings.scanning.disabled = True
-    settings.watching.clusterwide = True

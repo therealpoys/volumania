@@ -26,7 +26,7 @@ jobs:
         run: |
           VERSION="${GITHUB_REF##*/}"
           mkdir -p .cr-release-packages
-          helm package charts/volumania --version $VERSION --destination .cr-release-packages
+          helm package charts/volumania --version $VERSION --app-version $VERSION --destination .cr-release-packages
           echo "version=$VERSION" >> $GITHUB_OUTPUT
 
       - name: Git konfigurieren
